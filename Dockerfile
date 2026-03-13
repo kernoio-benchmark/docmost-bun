@@ -1,18 +1,5 @@
-FROM node:22-slim AS base
-LABEL org.opencontainers.image.source="https://github.com/docmost/docmost"
-
-RUN npm install -g pnpm@10.4.0
-
-FROM base AS builder
-
-WORKDIR /app
-
-COPY . .
-
-RUN pnpm install --frozen-lockfile
-RUN pnpm build
-
-FROM base AS installer
+FROM oven/bun:1.3.10
+RUN echo "precedence ::ffff:0:0/96  100" >> /etc/gai.conf
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends curl bash \
@@ -20,33 +7,19 @@ RUN apt-get update \
 
 WORKDIR /app
 
-# Copy apps
-COPY --from=builder /app/apps/server/dist /app/apps/server/dist
-COPY --from=builder /app/apps/client/dist /app/apps/client/dist
-COPY --from=builder /app/apps/server/package.json /app/apps/server/package.json
+COPY package.json bun.lock* ./
+COPY apps/server/package.json apps/server/
+COPY apps/client/package.json apps/client/
+COPY packages/editor-ext/package.json packages/editor-ext/
+COPY patches/ patches/
 
-# Copy packages
-COPY --from=builder /app/packages/editor-ext/dist /app/packages/editor-ext/dist
-COPY --from=builder /app/packages/editor-ext/package.json /app/packages/editor-ext/package.json
+RUN bun install
 
-# Copy root package files
-COPY --from=builder /app/package.json /app/package.json
-COPY --from=builder /app/pnpm*.yaml /app/
-COPY --from=builder /app/.npmrc /app/.npmrc
-
-# Copy patches
-COPY --from=builder /app/patches /app/patches
-
-RUN chown -R node:node /app
-
-USER node
-
-RUN pnpm install --frozen-lockfile --prod
+COPY . .
+RUN bun run build
 
 RUN mkdir -p /app/data/storage
 
 VOLUME ["/app/data/storage"]
-
 EXPOSE 3000
-
-CMD ["pnpm", "start"]
+CMD ["bun", "run", "start"]

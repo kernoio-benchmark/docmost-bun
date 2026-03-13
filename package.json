@@ -30,6 +30,7 @@
     "@joplin/turndown-plugin-gfm": "^1.0.56",
     "@sindresorhus/slugify": "1.1.0",
     "@tiptap/core": "3.17.1",
+    "@tiptap/extension-code": "^3.20.1",
     "@tiptap/extension-code-block": "3.17.1",
     "@tiptap/extension-collaboration": "3.17.1",
     "@tiptap/extension-collaboration-caret": "3.17.1",
@@ -51,6 +52,7 @@
     "@tiptap/extension-typography": "3.17.1",
     "@tiptap/extension-unique-id": "^3.17.1",
     "@tiptap/extension-youtube": "3.17.1",
+    "@tiptap/extensions": "^3.20.1",
     "@tiptap/html": "3.17.1",
     "@tiptap/pm": "3.17.1",
     "@tiptap/react": "3.17.1",
@@ -71,6 +73,7 @@
     "linkifyjs": "^4.3.2",
     "marked": "13.0.3",
     "ms": "3.0.0-canary.1",
+    "nanoid": "^5.1.6",
     "qrcode": "^1.5.4",
     "rfc6902": "5.1.2",
     "uuid": "^11.1.0",
@@ -85,7 +88,8 @@
     "@types/uuid": "^10.0.0",
     "concurrently": "^9.1.2",
     "nx": "22.5.3",
-    "tsx": "^4.19.3"
+    "tsx": "^4.19.3",
+    "typescript": "^5.9.3"
   },
   "workspaces": [
     "apps/*",
