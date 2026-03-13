@@ -87,13 +87,10 @@
     "nx": "22.5.3",
     "tsx": "^4.19.3"
   },
-  "workspaces": {
-    "packages": [
-      "apps/*",
-      "packages/*"
-    ]
-  },
-  "packageManager": "pnpm@10.4.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "pnpm": {
     "patchedDependencies": {
       "react-arborist@3.4.0": "patches/react-arborist@3.4.0.patch",
