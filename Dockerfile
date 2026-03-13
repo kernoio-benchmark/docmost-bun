@@ -1,5 +1,4 @@
 FROM oven/bun:1.3.10
-RUN echo "precedence ::ffff:0:0/96  100" >> /etc/gai.conf
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends curl bash \
@@ -13,7 +12,7 @@ COPY apps/client/package.json apps/client/
 COPY packages/editor-ext/package.json packages/editor-ext/
 COPY patches/ patches/
 
-RUN bun install
+RUN bun install --frozen-lockfile
 
 COPY . .
 RUN bun run build
